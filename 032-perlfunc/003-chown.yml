@@ -1,0 +1,5 @@
+id: chown
+opcode: chown
+sample:
+- code: |
+    chown $uid_no, $gid_no, @files;
