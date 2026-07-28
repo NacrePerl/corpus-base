@@ -1,0 +1,5 @@
+id: open
+opcode: open
+sample:
+  - code: |
+      open $fh, '<', $file;
