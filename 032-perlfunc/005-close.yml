@@ -1,0 +1,5 @@
+id: close
+opcode: close
+sample:
+  - code: |
+      close $fh;
