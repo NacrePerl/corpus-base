@@ -1,0 +1,6 @@
+type: opcode
+id: negate
+opcode: negate
+sample:
+  - code: |
+      -$y;

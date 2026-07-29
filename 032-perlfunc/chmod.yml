@@ -1,0 +1,6 @@
+type: opcode
+id: chmod
+opcode: chmod
+sample:
+  - code: |
+      chmod 0644, $file;

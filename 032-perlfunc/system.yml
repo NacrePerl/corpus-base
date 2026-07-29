@@ -1,0 +1,16 @@
+type: opcode
+id: system
+opcode: system
+sample:
+  - id: system-block-list
+    code: |
+      system {'echo'} 'echo', 'hello world';
+  - id: system-list
+    code: |
+      system 'echo', 'hello world';
+  - id: system-single-string
+    desc: >
+      NOTE: This uses the shell and is subject to shell quoting
+      and shell injection.
+    code: |
+      system 'echo "hello world"';

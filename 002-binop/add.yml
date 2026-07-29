@@ -1,0 +1,6 @@
+type: opcode
+id: add
+opcode: add
+sample:
+  - code: |
+      $x + $y;

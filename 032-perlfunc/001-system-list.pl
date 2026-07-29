@@ -1,1 +1,0 @@
-system 'echo', 'hello world';

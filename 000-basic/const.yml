@@ -1,0 +1,11 @@
+id: const
+sample:
+  - id: const-iv-global
+    code: |
+      $x = 42;
+  - id: const-iv-my
+    code: |
+      my $x = 42;
+  - id: const-pv-my
+    code: |
+      my $msg = "hello world";

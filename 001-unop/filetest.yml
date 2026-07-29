@@ -1,0 +1,188 @@
+type: opcode
+id: filetest-A
+opcode: ftatime
+sample:
+  - code: |
+      -A $x;
+---
+type: opcode
+id: filetest-b
+opcode: ftblk
+sample:
+  - code: |
+      -b $x;
+---
+type: opcode
+id: filetest-B
+opcode: ftbinary
+sample:
+  - code: |
+      -B $x;
+---
+type: opcode
+id: filetest-c
+opcode: ftchr
+sample:
+  - code: |
+      -c $x;
+---
+type: opcode
+id: filetest-C
+opcode: ftctime
+sample:
+  - code: |
+      -C $x;
+---
+type: opcode
+id: filetest-d
+opcode: ftdir
+sample:
+  - code: |
+      -d $x;
+---
+type: opcode
+id: filetest-e
+opcode: ftis
+sample:
+  - code: |
+      -e $x;
+---
+type: opcode
+id: filetest-f
+opcode: ftfile
+sample:
+  - code: |
+      -f $x;
+---
+type: opcode
+id: filetest-g
+opcode: ftsgid
+sample:
+  - code: |
+      -g $x;
+---
+type: opcode
+id: filetest-k
+opcode: ftsvtx
+sample:
+  - code: |
+      -k $x;
+---
+type: opcode
+id: filetest-l
+opcode: ftlink
+sample:
+  - code: |
+      -l $x;
+---
+type: opcode
+id: filetest-M
+opcode: ftmtime
+sample:
+  - code: |
+      -M $x;
+---
+type: opcode
+id: filetest-o
+opcode: fteowned
+sample:
+  - code: |
+      -o $x;
+---
+type: opcode
+id: filetest-O
+opcode: ftrowned
+sample:
+  - code: |
+      -O $x;
+---
+type: opcode
+id: filetest-p
+opcode: ftpipe
+sample:
+  - code: |
+      -p $x;
+---
+type: opcode
+id: filetest-r
+opcode: fteread
+sample:
+  - code: |
+      -r $x;
+---
+type: opcode
+id: filetest-R
+opcode: ftrread
+sample:
+  - code: |
+      -R $x;
+---
+type: opcode
+id: filetest-s
+opcode: ftsize
+sample:
+  - code: |
+      -s $x;
+---
+type: opcode
+id: filetest-S
+opcode: ftsock
+sample:
+  - code: |
+      -S $x;
+---
+type: opcode
+id: filetest-t
+opcode: fttty
+sample:
+  - code: |
+      -t $x;
+---
+type: opcode
+id: filetest-T
+opcode: fttext
+sample:
+  - code: |
+      -T $x;
+---
+type: opcode
+id: filetest-u
+opcode: ftsuid
+sample:
+  - code: |
+      -u $x;
+---
+type: opcode
+id: filetest-w
+opcode: ftewrite
+sample:
+  - code: |
+      -w $x;
+---
+type: opcode
+id: filetest-W
+opcode: ftrwrite
+sample:
+  - code: |
+      -W $x;
+---
+type: opcode
+id: filetest-x
+opcode: fteexec
+sample:
+  - code: |
+      -x $x;
+---
+type: opcode
+id: filetest-X
+opcode: ftrexec
+sample:
+  - code: |
+      -X $x;
+---
+type: opcode
+id: filetest-z
+opcode: ftzero
+sample:
+  - code: |
+      -z $x;

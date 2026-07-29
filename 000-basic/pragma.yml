@@ -1,0 +1,12 @@
+id: pragma
+sample:
+  - id: pragma-strict
+    code: |
+      use strict;
+  - id: pragma-warnings
+    code: |
+      use warnings;
+  - id: pragma-strict-warnings
+    code: |
+      use strict;
+      use warnings;

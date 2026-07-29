@@ -1,0 +1,6 @@
+type: opcode
+id: die
+opcode: die
+sample:
+  - code: |
+      die $msg;
