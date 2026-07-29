@@ -1,0 +1,5 @@
+id: pipe
+opcode: pipe_op
+sample:
+  - code: |
+      pipe $r_handle, $w_handle;
