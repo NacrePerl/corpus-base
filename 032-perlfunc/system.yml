@@ -1,3 +1,4 @@
+type: opcode
 id: system
 opcode: system
 sample:

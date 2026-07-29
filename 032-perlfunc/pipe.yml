@@ -1,3 +1,4 @@
+type: opcode
 id: pipe
 opcode: pipe_op
 sample:

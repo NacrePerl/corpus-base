@@ -1,3 +1,4 @@
+type: opcode
 id: close
 opcode: close
 sample:

@@ -1,3 +1,4 @@
+type: opcode
 id: negate
 opcode: negate
 sample:
