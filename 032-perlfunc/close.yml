@@ -2,5 +2,9 @@ type: opcode
 id: close
 opcode: close
 sample:
-  - code: |
+  - id: close-filehandle
+    code: |
       close $fh;
+  - id: close
+    code: |
+      close;
