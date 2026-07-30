@@ -2,5 +2,18 @@ type: opcode
 id: open
 opcode: open
 sample:
-  - code: |
+  - id: open-filehandle-mode-expr
+    code: |
       open $fh, '<', $file;
+  - id: open-filehandle-mode-expr-list
+    code: |
+      open $fh, '-|', $program, @args;
+  - id: open-filehandle-mode-reference
+    code: |
+      open $fh, '<', \$buffer;
+  - id: open-filehandle-expr
+    code: |
+      open $fh, "<$file";
+  - id: open-filehandle
+    code: |
+      open $fh;
