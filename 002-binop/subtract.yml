@@ -1,0 +1,50 @@
+type: opcode
+id: subtract
+opcode: subtract
+desc: >
+  The upgrade to `NV` is dependent on the value under `PERL_PRESERVE_IVUV`.
+sample:
+  - id: subtract-iv-iv
+    code: |
+      $x - $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: IV
+  - id: subtract-iv-nv
+    code: |
+      $x - $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV
+  - id: subtract-nv-iv
+    code: |
+      $x - $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: NV
+  - id: subtract-nv-nv
+    code: |
+      $x - $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV

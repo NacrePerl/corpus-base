@@ -1,0 +1,56 @@
+type: opcode
+id: modulo
+opcode: modulo
+desc: >
+  Both operands are truncated to integers before the operation, so the result
+  is an `IV` even when an operand is an `NV`. The upgrade to `NV` only happens
+  when an operand falls outside the `UV` range. The sign of the result follows
+  the right operand, unlike C.
+
+
+  Pragma `use integer` selects the C semantics instead.
+sample:
+  - id: modulo-iv-iv
+    code: |
+      $x % $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: IV
+  - id: modulo-iv-nv
+    code: |
+      $x % $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: IV
+  - id: modulo-nv-iv
+    code: |
+      $x % $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: IV
+  - id: modulo-nv-nv
+    code: |
+      $x % $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: IV
