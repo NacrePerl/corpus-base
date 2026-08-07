@@ -1,6 +1,50 @@
 type: opcode
 id: add
 opcode: add
+desc: >
+  The upgrade to `NV` is dependent on the value under `PERL_PRESERVE_IVUV`.
 sample:
-  - code: |
+  - id: add-iv-iv
+    code: |
       $x + $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: IV
+  - id: add-iv-nv
+    code: |
+      $x + $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV
+  - id: add-nv-iv
+    code: |
+      $x + $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: NV
+  - id: add-nv-nv
+    code: |
+      $x + $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV

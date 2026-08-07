@@ -1,0 +1,63 @@
+type: opcode
+id: pow
+opcode: pow
+desc: >
+  The upgrade to `NV` is dependent on the value under `PERL_PRESERVE_IVUV`. The
+  integer path additionally requires a non-negative exponent and a result known
+  to fit, as `pp_pow` only uses `UV` math when
+
+    ```
+    power * highbit <= 8 * sizeof(UV)
+    ```
+
+  is true.
+
+
+  A base that is a power of 2 always takes the `NV` path, which stays exact for
+  that case (see the `pp_pow` comment on intermediate values spilling out of the
+  mantissa).
+sample:
+  - id: pow-iv-iv
+    code: |
+      $x ** $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: IV
+  - id: pow-iv-nv
+    code: |
+      $x ** $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV
+  - id: pow-nv-iv
+    code: |
+      $x ** $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: NV
+  - id: pow-nv-nv
+    code: |
+      $x ** $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV

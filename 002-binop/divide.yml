@@ -1,0 +1,53 @@
+type: opcode
+id: divide
+opcode: divide
+desc: >
+  The upgrade to `NV` happens in all cases unless `PERL_TRY_UV_DIVIDE` is
+  defined, one or both operands are too large for the `NV` to preserve
+  (`NV_PRESERVES_UV_BITS`), and the quotient is exact (see the `pp_divide`
+  code for how this define is enabled at compile time).
+sample:
+  - id: divide-iv-iv
+    code: |
+      $x / $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: NV
+  - id: divide-iv-nv
+    code: |
+      $x / $y;
+    bind:
+      - argument: $x
+        repr: IV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV
+  - id: divide-nv-iv
+    code: |
+      $x / $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: IV
+    return:
+      scalar:
+        repr: NV
+  - id: divide-nv-nv
+    code: |
+      $x / $y;
+    bind:
+      - argument: $x
+        repr: NV
+      - argument: $y
+        repr: NV
+    return:
+      scalar:
+        repr: NV
